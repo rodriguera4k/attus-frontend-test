@@ -1,0 +1,11 @@
+<input type="text" [formControl]="searchControl" placeholder="Buscar..." />
+
+<div *ngIf="loading$ | async">
+  🔄 Carregando...
+</div>
+
+<ul>
+  <li *ngFor="let item of (resultados$ | async)">
+    {{ item }}
+  </li>
+</ul>

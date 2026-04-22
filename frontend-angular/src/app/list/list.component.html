@@ -1,0 +1,9 @@
+<button (click)="atualizarLista()">
+  Atualizar lista
+</button>
+
+<ul>
+  <li *ngFor="let pessoa of pessoas; trackBy: trackById">
+    {{ pessoa.nome }}
+  </li>
+</ul>
