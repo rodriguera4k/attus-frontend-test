@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import * as TodoActions from './todo.actions';
 import { TodoService } from '../todo.service';
@@ -7,10 +7,8 @@ import { of } from 'rxjs';
 
 @Injectable()
 export class TodoEffects {
-  constructor(
-    private actions$: Actions,
-    private todoService: TodoService,
-  ) {}
+  private actions$ = inject(Actions);
+  private todoService = inject(TodoService);
 
   loadTodos$ = createEffect(() =>
     this.actions$.pipe(

@@ -1,0 +1,18 @@
+<mat-form-field>
+  <input matInput placeholder="Buscar usuário" [formControl]="searchControl" />
+</mat-form-field>
+
+<div *ngIf="loading$ | async">Carregando...</div>
+
+<div *ngIf="error$ | async as error">
+  ❌ {{ error }}
+</div>
+
+<mat-card *ngFor="let user of (users$ | async)">
+  <mat-card-title>{{ user.name }}</mat-card-title>
+  <mat-card-content>{{ user.email }}</mat-card-content>
+
+  <button mat-button (click)="edit(user)">Editar</button>
+</mat-card>
+
+<button mat-fab color="warn" (click)="openModal()">+</button>

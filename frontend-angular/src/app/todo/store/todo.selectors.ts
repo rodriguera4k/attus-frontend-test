@@ -6,5 +6,7 @@ export const selectTodoState = createFeatureSelector<TodoState>('todos');
 export const selectAllTodos = createSelector(selectTodoState, (state) => state.todos);
 
 export const selectPendingTodos = createSelector(selectAllTodos, (todos) =>
-  todos.filter((todo) => !todo.completed),
+  todos.filter((t) => !t.completed),
 );
+
+export const selectLoading = createSelector(selectTodoState, (state) => state.loading);

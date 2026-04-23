@@ -1,24 +1,35 @@
-<main style="padding: 20px; max-width: 800px; margin: auto;">
+<mat-sidenav-container style="height: 100vh">
 
-  <section>
-    <h2>🔎 Busca</h2>
-    <app-search></app-search>
-  </section>
+  <!-- MENU LATERAL -->
+  <mat-sidenav #sidenav mode="side" [(opened)]="opened">
+    <mat-nav-list>
 
-  <hr />
+      <a mat-list-item routerLink="/search">🔎 Busca</a>
+      <a mat-list-item routerLink="/list">📋 Lista</a>
+      <a mat-list-item routerLink="/cart">🛒 Carrinho</a>
+      <a mat-list-item routerLink="/todo">✅ To-Do</a>
+      <a mat-list-item routerLink="/users">👤 Usuários</a>
 
-  <section>
-    <h2>📋 Lista (OnPush + trackBy)</h2>
-    <app-list></app-list>
-  </section>
+    </mat-nav-list>
+  </mat-sidenav>
 
-  <hr />
+  <!-- CONTEÚDO -->
+  <mat-sidenav-content>
 
-  <section>
-    <h2>🛒 Carrinho (Signals)</h2>
-    <app-cart (totalChanged)="onTotalChange($event)"></app-cart>
-  </section>
+    <!-- TOPBAR -->
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="opened = !opened">
+        <mat-icon>menu</mat-icon>
+      </button>
 
-</main>
+      <span style="margin-left: 10px;">Dashboard</span>
+    </mat-toolbar>
 
-<!-- <router-outlet></router-outlet> -->
+    <!-- ROTAS -->
+    <div style="padding: 20px">
+      <router-outlet></router-outlet>
+    </div>
+
+  </mat-sidenav-content>
+
+</mat-sidenav-container>

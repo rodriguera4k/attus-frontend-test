@@ -1,0 +1,63 @@
+<h2 mat-dialog-title>
+  {{ data ? 'Editar Usuário' : 'Novo Usuário' }}
+</h2>
+
+<mat-dialog-content [formGroup]="form">
+
+  <mat-form-field appearance="outline" style="width: 100%">
+    <mat-label>Nome</mat-label>
+    <input matInput formControlName="name" />
+    <mat-error *ngIf="form.get('name')?.hasError('required')">
+      Nome é obrigatório
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%">
+    <mat-label>Email</mat-label>
+    <input matInput formControlName="email" />
+    <mat-error *ngIf="form.get('email')?.hasError('required')">
+      Email é obrigatório
+    </mat-error>
+    <mat-error *ngIf="form.get('email')?.hasError('email')">
+      Email inválido
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%">
+    <mat-label>CPF</mat-label>
+    <input matInput formControlName="cpf" />
+    <mat-error *ngIf="form.get('cpf')?.hasError('required')">
+      CPF é obrigatório
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%">
+    <mat-label>Telefone</mat-label>
+    <input matInput formControlName="phone" />
+    <mat-error *ngIf="form.get('phone')?.hasError('required')">
+      Telefone é obrigatório
+    </mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%">
+    <mat-label>Tipo de telefone</mat-label>
+    <mat-select formControlName="phoneType">
+      <mat-option value="mobile">Celular</mat-option>
+      <mat-option value="home">Residencial</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Cancelar</button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="save()"
+    [disabled]="form.invalid"
+  >
+    Salvar
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,28 @@
+<h2>Lista de Tarefas</h2>
+
+<div *ngIf="loading$ | async">
+  🔄 Carregando...
+</div>
+
+<ul>
+  <li *ngFor="let todo of (todos$ | async)">
+    <label>
+      <input
+        type="checkbox"
+        [checked]="todo.completed"
+        (change)="toggle(todo.id)"
+      />
+      {{ todo.title }}
+    </label>
+  </li>
+</ul>
+
+<hr />
+
+<h3>Pendentes</h3>
+
+<ul>
+  <li *ngFor="let todo of (pendingTodos$ | async)">
+    {{ todo.title }}
+  </li>
+</ul>

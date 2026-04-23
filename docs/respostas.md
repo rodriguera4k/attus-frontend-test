@@ -700,3 +700,214 @@ Essa abordagem:
 A estratégia `Default`, embora mais simples, não é recomendada para cenários com listas grandes ou atualizações frequentes, devido ao seu custo elevado de processamento.
 
 ---
+# 3.1 Gerenciamento de Estado com Signals
+
+## 📌 Objetivo
+
+Implementar o gerenciamento de estado local de um carrinho de compras utilizando Angular Signals, garantindo reatividade, simplicidade e alta performance sem uso de bibliotecas externas.
+
+---
+
+## 🔍 Problema
+
+O gerenciamento de estado local em Angular, quando feito com abordagens tradicionais (como Subject ou lógica imperativa), pode gerar:
+
+* Código mais complexo e verboso  
+* Dificuldade de manutenção  
+* Necessidade de gerenciamento manual de subscriptions  
+* Baixa previsibilidade na reatividade  
+
+---
+
+## 🎯 Objetivo da implementação
+
+* Utilizar a API moderna de Signals  
+* Simplificar o gerenciamento de estado  
+* Garantir reatividade automática  
+* Manter o código declarativo e legível  
+
+---
+
+## ✅ Solução aplicada
+
+A solução foi construída utilizando:
+
+* signal → estado reativo  
+* computed → estado derivado  
+* effect → reação a mudanças  
+
+---
+
+## 🛠️ Implementação
+
+### 📁 Estado reativo
+
+```ts
+itens = signal<Item[]>([]);
+```
+
+---
+
+### 📁 Estado derivado (total)
+
+```ts
+total = computed(() =>
+  this.itens().reduce((acc, item) => acc + item.preco * item.quantidade, 0)
+);
+```
+
+---
+
+### 📁 Ações
+
+```ts
+adicionar(item: Item) {
+  this.itens.update(itens => [...itens, item]);
+}
+
+remover(id: number) {
+  this.itens.update(itens => itens.filter(i => i.id !== id));
+}
+```
+
+---
+
+### 📁 Reação a mudanças
+
+```ts
+effect(() => {
+  this.totalChanged.emit(this.total());
+});
+```
+
+---
+
+## ⚙️ Benefícios da solução
+
+* Código mais simples  
+* Reatividade automática  
+* Melhor performance  
+* Facilidade de manutenção  
+
+---
+
+## ⚠️ Limitações
+
+* Não indicado para estado global complexo  
+* Não possui DevTools  
+
+---
+
+## 🧠 Conclusão
+
+Signals são ideais para estado local, oferecendo simplicidade e performance.
+
+---
+
+# 3.2 Gerenciamento de Estado com NgRx (To-do)
+
+## 📌 Objetivo
+
+Implementar o gerenciamento de estado global para uma lista de tarefas utilizando NgRx.
+
+---
+
+## 🔍 Problema
+
+* Estado compartilhado complexo  
+* Dificuldade de debug  
+* Falta de padronização  
+
+---
+
+## 🎯 Objetivo da implementação
+
+* Centralizar o estado  
+* Garantir previsibilidade  
+* Utilizar fluxo unidirecional  
+
+---
+
+## ✅ Solução aplicada
+
+Uso de:
+
+* Actions  
+* Reducer  
+* Selectors  
+* Effects  
+
+---
+
+## 🛠️ Implementação
+
+### 📁 Actions
+
+```ts
+loadTodos
+loadTodosSuccess
+loadTodosError
+toggleTodoComplete
+```
+
+---
+
+### 📁 State
+
+```ts
+export interface TodoState {
+  todos: Todo[];
+  loading: boolean;
+  error: string | null;
+}
+```
+
+---
+
+### 📁 Selectors
+
+```ts
+selectAllTodos
+selectPendingTodos
+```
+
+---
+
+### 📁 Effects
+
+```ts
+loadTodos$ = createEffect(() =>
+  this.actions$.pipe(
+    ofType(loadTodos),
+    switchMap(() =>
+      this.todoService.getTodos().pipe(
+        map(todos => loadTodosSuccess({ todos })),
+        catchError(error => of(loadTodosError({ error })))
+      )
+    )
+  )
+);
+```
+
+---
+
+## ⚙️ Benefícios
+
+* Escalabilidade  
+* Organização  
+* Previsibilidade  
+
+---
+
+## ⚠️ Considerações
+
+* Maior complexidade  
+* Mais boilerplate  
+
+---
+
+## 🧠 Conclusão
+
+NgRx é ideal para estado global complexo, garantindo organização e escalabilidade.
+
+---
