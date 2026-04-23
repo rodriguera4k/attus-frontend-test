@@ -1,0 +1,21 @@
+<h2>Carrinho</h2>
+
+<button (click)="adicionarItem({ id: 1, nome: 'Produto A', preco: 10, quantidade: 1 })">
+  Adicionar Produto A
+</button>
+
+<button (click)="adicionarItem({ id: 2, nome: 'Produto B', preco: 20, quantidade: 1 })">
+  Adicionar Produto B
+</button>
+
+<ul>
+  <li *ngFor="let item of itens()">
+    {{ item.nome }} - Qtd: {{ item.quantidade }} - R$ {{ item.preco }}
+
+    <button (click)="removerItem(item.id)">
+      Remover
+    </button>
+  </li>
+</ul>
+
+<h3>Total: R$ {{ total() }}</h3>

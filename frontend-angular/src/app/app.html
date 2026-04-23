@@ -1,8 +1,24 @@
-<main style="padding: 20px">
-  <h1>Busca de Usuários</h1>
+<main style="padding: 20px; max-width: 800px; margin: auto;">
 
-  <app-search></app-search>
-  <app-list></app-list>
+  <section>
+    <h2>🔎 Busca</h2>
+    <app-search></app-search>
+  </section>
+
+  <hr />
+
+  <section>
+    <h2>📋 Lista (OnPush + trackBy)</h2>
+    <app-list></app-list>
+  </section>
+
+  <hr />
+
+  <section>
+    <h2>🛒 Carrinho (Signals)</h2>
+    <app-cart (totalChanged)="onTotalChange($event)"></app-cart>
+  </section>
+
 </main>
 
-<router-outlet></router-outlet>
+<!-- <router-outlet></router-outlet> -->

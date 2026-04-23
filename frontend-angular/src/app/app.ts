@@ -9,6 +9,9 @@ import {
 import { switchMap, map } from 'rxjs/operators';
 import { of, Subscription } from 'rxjs';
 import { delay } from 'rxjs/operators';
+import { SearchComponent } from './search/search.component';
+import { ListComponent } from './list/list.component';
+import { CartComponent } from './cart/cart.component';
 
 @Injectable()
 class PessoaService {
@@ -24,8 +27,9 @@ class PessoaService {
 @Component({
   selector: 'app-root',
   providers: [PessoaService],
+  imports: [SearchComponent, ListComponent, CartComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<h1>{{ texto }}</h1>`,
+  templateUrl: './app.html',
 })
 export class AppComponent implements OnInit, OnDestroy {
   texto: string = '';
@@ -62,5 +66,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.subscriptionBuscarPessoa?.unsubscribe();
+  }
+
+  onTotalChange(total: number) {
+    console.log('Total do carrinho:', total);
   }
 }
