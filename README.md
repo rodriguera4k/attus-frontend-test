@@ -250,4 +250,4 @@ Testes implementados com **Vitest**:
 
 ## 📌 Autor
 
-Desenvolvido por **Digo** 🚀
+Desenvolvido por **Rodrigo** 🚀
