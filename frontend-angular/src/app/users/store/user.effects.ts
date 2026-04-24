@@ -12,10 +12,13 @@ export class UserEffects {
   loadUsers$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ActionsUser.loadUsers),
+      // operador 1
       switchMap(() =>
         this.service.getUsers().pipe(
+          // operador 2
           map((users) => ActionsUser.loadUsersSuccess({ users })),
-          catchError((err) => of(ActionsUser.loadUsersError({ error: err.message }))),
+          // operador 3
+          catchError((error) => of(ActionsUser.loadUsersFailure({ error: error.message }))),
         ),
       ),
     ),

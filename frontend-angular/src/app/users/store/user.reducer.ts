@@ -19,34 +19,40 @@ export const initialState: UserState = {
 export const userReducer = createReducer(
   initialState,
 
+  // 🔄 LOAD USERS
   on(Actions.loadUsers, (state) => ({
     ...state,
     loading: true,
     error: null,
   })),
 
+  // ✅ SUCCESS
   on(Actions.loadUsersSuccess, (state, { users }) => ({
     ...state,
     loading: false,
     users,
   })),
 
-  on(Actions.loadUsersError, (state, { error }) => ({
+  // ❌ ERROR (CORRIGIDO AQUI)
+  on(Actions.loadUsersFailure, (state, { error }) => ({
     ...state,
     loading: false,
     error,
   })),
 
+  // ➕ ADD USER
   on(Actions.addUser, (state, { user }) => ({
     ...state,
     users: [...state.users, { ...user, id: Date.now() }],
   })),
 
+  // ✏️ UPDATE USER
   on(Actions.updateUser, (state, { user }) => ({
     ...state,
     users: state.users.map((u) => (u.id === user.id ? user : u)),
   })),
 
+  // 🔍 FILTER
   on(Actions.setFilter, (state, { filter }) => ({
     ...state,
     filter,

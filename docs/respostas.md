@@ -911,3 +911,141 @@ loadTodos$ = createEffect(() =>
 NgRx é ideal para estado global complexo, garantindo organização e escalabilidade.
 
 ---
+
+## 📌 4.1 O que foi construído
+
+### 🖥️ Tela de listagem de usuários
+
+Foi desenvolvida uma tela de listagem de usuários seguindo o protótipo proposto, contendo:
+
+---
+
+### 📋 Listagem de usuários
+
+* Exibição em formato de **cards**
+* Cada card contém:
+
+  * Nome do usuário
+  * E-mail
+  * Botão de editar
+
+---
+
+### 🔍 Filtro por nome
+
+* Implementado filtro dinâmico por nome
+* Utilizado **debounce de 300ms** para otimizar performance
+* Evita múltiplas chamadas desnecessárias
+
+---
+
+### ⏳ Estados da aplicação
+
+* Exibição de **loading** durante carregamento dos dados
+* Tratamento de erro com mensagem amigável em caso de falha
+* Atualização automática da lista após sucesso
+
+---
+
+### 🔌 Fonte de dados
+
+* Dados provenientes de **API mockada**
+* Implementação realizada via serviço Angular
+* Simulação de requisições assíncronas
+
+---
+
+### ➕ Modal de cadastro
+
+* Modal aberto através de botão de destaque (vermelho) na tela
+* Interface reutilizável para criação e edição
+
+---
+
+### ✏️ Criação e edição de usuário
+
+#### 📝 Formulário reativo
+
+Campos implementados:
+
+* Nome (**obrigatório**)
+* E-mail (**obrigatório**)
+* CPF (**obrigatório**)
+* Telefone (**obrigatório**)
+* Tipo de telefone
+
+---
+
+#### ✅ Validações
+
+* Validação individual por campo
+* Exibição de mensagens de erro
+* Feedback visual ao usuário
+
+---
+
+#### 🚫 Controle de submissão
+
+* Botão de salvar permanece **desabilitado** enquanto o formulário for inválido
+
+---
+
+#### 🔄 Edição de usuário
+
+* Formulário é automaticamente preenchido ao editar
+* Permite atualização dos dados existentes
+
+---
+
+## ⚙️ 4.2 Requisitos técnicos atendidos
+
+---
+
+### 🔄 Uso de RxJS
+
+Foram utilizados operadores além de `map` e `tap`, em cenários reais:
+
+* `debounceTime` → controle do input de busca
+* `switchMap` → controle de requisições assíncronas
+* `catchError` → tratamento de erros
+
+---
+
+### 🧩 Componentes Standalone
+
+* Utilização de **Angular Standalone Components**
+* Eliminação da necessidade de `NgModule`
+* Estrutura moderna e simplificada
+
+---
+
+### ♻️ Gerenciamento de subscriptions
+
+* Uso de **async pipe** para evitar subscriptions manuais
+* Fluxo reativo controlado com RxJS
+* Prevenção de **memory leaks**
+
+---
+
+### 🧪 Cobertura de testes
+
+* Testes implementados utilizando **Vitest**
+* Cobertura atual:
+
+```bash
+Statements: ~76%
+Lines: ~79%
+Functions: ~50%
+```
+
+* Atende ao requisito mínimo de **60% de cobertura**
+
+---
+
+### 📊 Qualidade e organização
+
+* Separação clara de responsabilidades
+* Uso de boas práticas de arquitetura Angular
+* Código escalável e de fácil manutenção
+
+---

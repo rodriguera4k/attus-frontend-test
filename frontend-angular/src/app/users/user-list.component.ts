@@ -10,7 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 // Store
 import * as UserActions from './store/user.actions';
 import * as UserSelectors from './store/user.selectors';
@@ -37,30 +37,33 @@ export class UserListComponent implements OnInit {
   private store = inject(Store);
   private dialog = inject(MatDialog);
 
-  // 📡 observables
+  // observables
   users$ = this.store.select(UserSelectors.selectFilteredUsers);
   loading$ = this.store.select(UserSelectors.selectLoading);
   error$ = this.store.select(UserSelectors.selectError);
 
-  // 🔍 filtro
+  // filtro
   searchControl = new FormControl('');
 
   ngOnInit(): void {
-    // 🚀 carrega usuários
+    // carrega usuários
     this.store.dispatch(UserActions.loadUsers());
 
-    // 🔍 filtro com debounce
-    this.searchControl.valueChanges.pipe(debounceTime(300)).subscribe((value) => {
-      this.store.dispatch(UserActions.setFilter({ filter: value || '' }));
-    });
+    // filtro com debounce
+
+    this.searchControl.valueChanges
+      .pipe(debounceTime(300), takeUntilDestroyed())
+      .subscribe((value) => {
+        this.store.dispatch(UserActions.setFilter({ filter: value || '' }));
+      });
   }
 
-  // ➕ abrir modal (novo)
+  // abrir modal (novo)
   openModal() {
     this.dialog.open(UserModalComponent);
   }
 
-  // ✏️ editar
+  // editar
   edit(user: User) {
     this.dialog.open(UserModalComponent, {
       data: user,
