@@ -16,6 +16,26 @@ Projeto desenvolvido como parte de um teste técnico utilizando **Angular 17+**,
 
 ---
 
+## 📄 Documentação da Avaliação
+
+As respostas descritivas da avaliação (itens teóricos e explicações técnicas) estão organizadas na pasta:
+
+📁 `docs/`
+
+Nela você encontrará:
+
+- Refatoração e boas práticas em TypeScript (1.1)
+- Generics e Tipagem (1.2)
+- Change Detection e OnPush (2.1)
+- RxJS (2.2 e 2.3)
+- Performance (2.4)
+- Gerenciamento de estado (3.x)
+- Descrição da implementação da aplicação (4.x)
+
+👉 A documentação foi separada do código para melhor organização e legibilidade.
+
+---
+
 ## 📁 Estrutura do projeto
 
 Os testes em TypeScript estão na raiz do projeto, já o projeto Angular está localizado dentro da pasta:
