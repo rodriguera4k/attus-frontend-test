@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Store } from '@ngrx/store';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
@@ -36,6 +36,7 @@ import { UserModalComponent } from './components/user-modal.component';
 export class UserListComponent implements OnInit {
   private store = inject(Store);
   private dialog = inject(MatDialog);
+  private destroyRef = inject(DestroyRef);
 
   // observables
   users$ = this.store.select(UserSelectors.selectFilteredUsers);
@@ -52,7 +53,7 @@ export class UserListComponent implements OnInit {
     // filtro com debounce
 
     this.searchControl.valueChanges
-      .pipe(debounceTime(300), takeUntilDestroyed())
+      .pipe(debounceTime(300), takeUntilDestroyed(this.destroyRef))
       .subscribe((value) => {
         this.store.dispatch(UserActions.setFilter({ filter: value || '' }));
       });
